@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Saya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #c7ceea 100%); 
+            font-family: 'Arial', sans-serif;
+        }
+        .hero {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="%23ffffff" opacity="0.5"><animate attributeName="cy" values="50;30;50" dur="3s" repeatCount="indefinite"/></circle></svg>') repeat;
+            animation: float 5s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .photo-placeholder {
+            width: 150px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            margin: 0 auto;
+            animation: pulse 2s infinite; 
+        }
+
+        .foto-profil {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background-color: transparent;
+            border-radius: 50%;
+
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .shake:hover {
+            animation: shake 0.5s ease-in-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <Header>
+    <header class="hero p-8 text-center text-white">
+        <div class="photo-placeholder" id="profile-photo">
+            <img src="fotoica.jpeg" alt="Foto Profil"> 
+        </div>
+        <h1 class="text-4xl font-bold mt-4">Siti Aisyah</h1>
+        <p class="text-xl mt-2">Web Developer | Designer | Engginier</p>
+        <button onclick="scrollToSection('about')" class="mt-4 bg-pink-300 text-purple-700 px-6 py-2 rounded-full hover:bg-pink-400 transition">Pelajari Lebih Lanjut</button>
+    </header>
+
+    <section id="about" class="p-8 bg-pink-50 text-gray-800 fade-in">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-6 text-pink-600">Tentang Saya</h2>
+            <p class="text-lg leading-relaxed">
+                Saya Siti Aisyah, siswa SMK Amaliah 1&2 Ciawi jurusan Rekayasa Perangkat Lunak. 
+                Saya tertarik pada teknologi dan sedang mengembangkan kemampuan coding melalui berbagai proyek.
+                 Portofolio ini menjadi bukti perkembangan dan pengalaman saya dalam dunia pemrograman.
+            </p>
+        </div>
+    </section>
+
+    <section class="p-8 fade-in">
+        <h2 class="text-3xl font-bold text-center mb-6 text-white">Keahlian</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            <div class="card bg-pink-100 text-gray-800 p-6 rounded-lg text-center">
+                <h3 class="text-xl font-semibold text-pink-600">HTML & CSS</h3>
+                <p>Membuat desain web responsif dan menarik.</p>
+            </div>
+            <div class="card bg-pink-100 text-gray-800 p-6 rounded-lg text-center">
+                <h3 class="text-xl font-semibold text-pink-600">JavaScript</h3>
+                <p>Menambahkan interaktivitas dan logika ke aplikasi.</p>
+            </div>
+            <div class="card bg-pink-100 text-gray-800 p-6 rounded-lg text-center">
+                <h3 class="text-xl font-semibold text-pink-600">Gdvelop</h3>
+                <p>Membuat game sederhana.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="p-8 bg-pink-50 text-gray-800 fade-in">
+        <h2 class="text-3xl font-bold text-center mb-6 text-pink-600">Proyek</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div class="card bg-white p-6 rounded-lg">
+                <div class="photo-placeholder mb-4">
+                <img src="Screenshot (18).png" alt="Proyek 1"> 
+                </div>
+                <h3 class="text-xl font-semibold">Proyek 1: CV PRIBADI</h3>
+                <p>Dibuat dengan HTML, CSS</p>
+                <a href="#" class="text-pink-500 hover:underline"></a>
+            </div>
+            <div class="card bg-white p-6 rounded-lg">
+                <div class="photo-placeholder mb-4">
+                <img src="Screenshot (17).png" alt="Proyek 2"> 
+                </div>
+                <h3 class="text-xl font-semibold">Proyek 2: WEB MAKANAN ONLINE</h3>
+                <p> MENGGUNAKAN HTML,CSS,JS.</p>
+                <a href="#" class="text-pink-500 hover:underline"></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="p-8 fade-in">
+        <h2 class="text-3xl font-bold text-center mb-6 text-white">Hubungi Saya</h2>
+        <div class="max-w-md mx-auto bg-pink-100 text-gray-800 p-6 rounded-lg">
+            <form>
+                <input type="text" placeholder="Nama" class="w-full p-2 mb-4 border border-pink-300 rounded">
+                <input type="email" placeholder="Email" class="w-full p-2 mb-4 border border-pink-300 rounded">
+                <textarea placeholder="Pesan" class="w-full p-2 mb-4 border border-pink-300 rounded"></textarea>
+                <button type="submit" class="w-full bg-pink-500 text-white py-2 rounded hover:bg-pink-600">Kirim</button>
+            </form>
+            <!-- Bagian Sosial Media -->
+            <div class="mt-6 text-center">
+                <h3 class="text-lg font-semibold mb-4 text-pink-600">Ikuti Saya</h3>
+                <div class="flex justify-center space-x-4">
+                    <a href="mailto:sitiaiisyahh001@gmail.com" class="text-gray-600 hover:text-pink-500 transition shake">
+                        <i class="fab fa-google fa-2x"></i>
+                    </a>
+                    <a href="https://instagram.com/ssaaisyaah" target="_blank" class="text-gray-600 hover:text-pink-500 transition shake">
+                        <i class="fab fa-instagram fa-2x"></i>
+                    </a>
+                    <a href="https://wa.me/085772074937" target="_blank" class="text-gray-600 hover:text-pink-500 transition shake">
+                        <i class="fab fa-whatsapp fa-2x"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="p-4 text-center bg-pink-200 text-gray-800">
+        <p>&copy; 2025 siti aisyah.</p>
+        <button onclick="scrollToTop()" class="mt-2 bg-pink-500 text-white px-4 py-1 rounded">Kembali ke Atas</button>
+    </footer>
+
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Animasi fade-in saat scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
